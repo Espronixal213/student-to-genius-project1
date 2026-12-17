@@ -35,3 +35,40 @@
 ![Стратегии](assets/strategies_comparison.png)
 - **Вывод (Задание 27):** Стратегия «Интенсив» даёт наивысший средний уровень за счёт большого прироста XP, а «Баланс» обеспечивает наиболее стабильный рост без провалов.
 - [x] Задания 19–27 выполнены
+
+### Блок 4: Арсенал гения и алгоритмы
+![Граф навыков](assets/skill_graph.png)
+![Сетка инвентаря](assets/inventory_grid.png)
+
+## 🏗️ Архитектура системы (Задание 36)
+
+```mermaid
+classDiagram
+    class Student {
+        +String имя
+        +int уровень
+        +int опыт
+        +dict характеристики
+        +dict навыки
+        +dict база_знаний
+    }
+    class Inventory {
+        +int rows
+        +int cols
+        +list grid
+        +list items
+        +add_item(Tool)
+        +remove_item(String)
+        +use_item(String)
+    }
+    class Tool {
+        +String name
+        +int width
+        +int height
+        +String bonus_text
+        +use()
+    }
+    Student "1" --> "1" Inventory : владеет
+    Inventory "1" *-- "*" Tool : хранит
+```
+- [x] Задания 28–36 выполнены
